@@ -1,27 +1,33 @@
 const express = require("express");
 const app = express();
-const mysql = require("mysql2");
+const Listing = require("./Models/listing.js");
+const sequelize = require("./db");
 
-const connection = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    database: "Wanderlust",
-    password: "root"
-});
-
-connection.connect((err) => {
-    if (err) {
+sequelize.sync()
+    .then(() => {
+        console.log("Table created successfully");
+    })
+    .catch((err) => {
         console.log(err);
-    } else {
-        console.log("Connected to DB");
-    }
-});
+    });
 
-
-app.get("/", (req,res) => {
+app.get("/", (req, res) => {
     res.send("Hi, I am root");
 });
 
-app.listen(8080, ()=>{
-    console.log ("server is listening to port 8080");
-} );
+app.get("/testListing", async (req, res) => {
+    await Listing.create({
+        title: "My Villa",
+        description: "Beautiful villa near the beach",
+        image: "",
+        price: 5000,
+        location: "Goa",
+        country: "India"
+    })
+    console.log("New listing created");
+    res.send("success");
+})
+
+app.listen(8080, () => {
+    console.log("server is listening to port 8080");
+});
