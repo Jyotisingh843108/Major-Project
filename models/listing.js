@@ -12,15 +12,8 @@ const Listing = sequelize.define("Listing", {
     },
 
     image: {
-        type: DataTypes.STRING,
-        set(value) {
-            this.setDataValue(
-                "image",
-                value === ""
-                    ? "https://unsplash.com/photos/black-wooden-house-with-brick-chimney-e0NAG5JFCdE"
-                    : value
-            );
-        }
+        type: DataTypes.JSON,
+        allowNull: true
     },
 
     price: {

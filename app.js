@@ -1,15 +1,8 @@
 const express = require("express");
 const app = express();
-const Listing = require("./Models/listing.js");
-const sequelize = require("./db");
-
-sequelize.sync()
-    .then(() => {
-        console.log("Table created successfully");
-    })
-    .catch((err) => {
-        console.log(err);
-    });
+const Listing = require("./models/listing.js");
+require("./db");
+require('./models/init/index.js')
 
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
