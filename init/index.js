@@ -5,8 +5,7 @@ const Listing = require("../models/listing.js");
 
 const initDB = async () => {
     try {
-        await sequelize.sync();
-
+        
         await Listing.destroy({
             where: {}
         });

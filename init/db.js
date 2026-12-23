@@ -6,8 +6,10 @@ const sequelize = new Sequelize("Wanderlust", "root", "root", {
 });
 
 sequelize.authenticate()
-    .then(() => {
+    .then(async () => {
         console.log("Connected to DB");
+        await sequelize.sync();
+         console.log("DB synced");
     })
     .catch((err) => {
         console.log(err);
