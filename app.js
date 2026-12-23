@@ -1,8 +1,8 @@
 const express = require("express");
 const app = express();
 const Listing = require("./models/listing.js");
-require("./db");
-require('./models/init/index.js')
+require("./init/db.js");
+require('./init/index.js')
 
 app.get("/", (req, res) => {
     res.send("Hi, I am root");

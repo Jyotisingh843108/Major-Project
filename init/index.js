@@ -1,7 +1,7 @@
 
-const sequelize = require("../../db");
-const initData = require("./data");
-const Listing = require("../../models/listing.js");
+const sequelize = require("./db.js");
+const initData = require("./data.js");
+const Listing = require("../models/listing.js");
 
 const initDB = async () => {
     try {
