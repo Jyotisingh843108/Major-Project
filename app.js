@@ -7,17 +7,44 @@ require("./init/db.js");
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
+// app.use(bodyParser.json());
+app.use(express.urlencoded({extended:true}));
 
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
 });
 
-
+//Index Route
 app.get("/listings", async (req,res) =>{
    const allListings = await Listing.findAll({})
         res.render("listings/index.ejs",{allListings});
     });
     
+
+ //New Route
+
+app.get("/listings/New", (req,res) =>{
+    res.render("listings/new.ejs")
+})
+
+//Show Route
+
+app.get("/listings/:id", async (req, res) => {
+    let { id } = req.params;
+    const listing = await Listing.findByPk(id);
+    res.render("listings/show.ejs", { listing });
+});
+
+//create Route
+
+app.post("/listings", async(req,res) =>{
+    //let {title,description,image,price,country,location} = req.body;
+    const newlisting= new Listing ( req.body.listing);
+    await newlisting.save();
+    res.redirect("/listings");
+});
+
+
 
 
 // app.get("/testListing", async (req, res) => {
