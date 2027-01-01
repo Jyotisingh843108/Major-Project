@@ -2,13 +2,16 @@ const express = require("express");
 const app = express();
 const Listing = require("./models/listing.js");
 const path = require("path");
+const methodOverride = require("method-override");
 require("./init/db.js");
+
 
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
 // app.use(bodyParser.json());
 app.use(express.urlencoded({extended:true}));
+app.use(methodOverride ("_method"));
 
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
@@ -43,6 +46,24 @@ app.post("/listings", async(req,res) =>{
     await newlisting.save();
     res.redirect("/listings");
 });
+
+// Edit route
+
+app.get("/listings/:id/edit", async (req,res) =>{
+    let {id} = req.params;
+    const listing = await Listing.findByPk(id);
+    res.render("listings/edit.ejs",{listing});
+});
+
+// update route
+
+app.put("/listings/:id", async (req,res) =>{
+    let {id} = req.params;
+    await Listing.update(req.body.listing,{where:{id:id}});
+    res.redirect(`/listings/${id}`);
+})
+
+
 
 
 
