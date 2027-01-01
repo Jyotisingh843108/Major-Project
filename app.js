@@ -63,6 +63,24 @@ app.put("/listings/:id", async (req,res) =>{
     res.redirect(`/listings/${id}`);
 })
 
+// delete route
+
+// app.delete("/listings/:id", async (req,res) =>{
+//     let {id} = req.params;
+//    let deletedListings =  await Listing.destroy({where: {id:id} });
+//    console.log("deleted listing")
+//    res.redirect("/listings");
+// })
+
+app.delete("/listings/:id", async (req, res) => {
+    let { id } = req.params;
+    let deletedListings = await Listing.findByPk(id);
+    console.log(deletedListings);
+    await Listing.destroy({ where: { id: id } });
+    console.log("deleted listing");
+    res.redirect("/listings");
+});
+
 
 
 
